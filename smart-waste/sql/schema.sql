@@ -1,0 +1,62 @@
+-- Smart Waste Collection Scheduling System - MySQL schema (physical design)
+-- Run this once in MySQL Workbench (or: mysql -u root -p < schema.sql)
+CREATE DATABASE IF NOT EXISTS smart_waste CHARACTER SET utf8mb4;
+USE smart_waste;
+
+CREATE TABLE IF NOT EXISTS USERS (
+  UserID INT AUTO_INCREMENT PRIMARY KEY,
+  FullName VARCHAR(100) NOT NULL,
+  Email VARCHAR(100) NOT NULL UNIQUE,
+  CampusRole VARCHAR(20) NOT NULL,
+  PasswordHash VARCHAR(255) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS PICKUP_REQUESTS (
+  RequestID INT AUTO_INCREMENT PRIMARY KEY,
+  UserID INT NOT NULL,
+  CampusLocation VARCHAR(100) NOT NULL,
+  MaterialType VARCHAR(30) NOT NULL,
+  EstimatedQuantity DECIMAL(6,2) NOT NULL,
+  PreferredPickupTime VARCHAR(30) NOT NULL,
+  SubmittedAt DATETIME NOT NULL,
+  RequestStatus VARCHAR(20) NOT NULL DEFAULT 'Submitted',
+  FOREIGN KEY (UserID) REFERENCES USERS(UserID)
+);
+CREATE TABLE IF NOT EXISTS PICKUP_SCHEDULES (
+  ScheduleID INT AUTO_INCREMENT PRIMARY KEY,
+  RequestID INT NOT NULL,
+  WorkerID INT NOT NULL,
+  PlannedPickupDateTime DATETIME NOT NULL,
+  ScheduleStatus VARCHAR(20) NOT NULL,
+  FOREIGN KEY (RequestID) REFERENCES PICKUP_REQUESTS(RequestID)
+);
+CREATE TABLE IF NOT EXISTS COLLECTION_RECORDS (
+  CollectionID INT AUTO_INCREMENT PRIMARY KEY,
+  RequestID INT NOT NULL,
+  WorkerID INT NOT NULL,
+  CompletedAt DATETIME NOT NULL,
+  ActualMaterialType VARCHAR(30) NOT NULL,
+  ActualAcceptedWeight DECIMAL(6,2) NOT NULL,
+  VerificationStatus VARCHAR(20) NOT NULL,
+  FOREIGN KEY (RequestID) REFERENCES PICKUP_REQUESTS(RequestID)
+);
+CREATE TABLE IF NOT EXISTS REWARDS (
+  RewardID INT AUTO_INCREMENT PRIMARY KEY,
+  RewardName VARCHAR(100) NOT NULL,
+  PointsRequired INT NOT NULL,
+  AvailabilityStatus VARCHAR(20) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS POINTS_TRANSACTIONS (
+  TransactionID INT AUTO_INCREMENT PRIMARY KEY,
+  UserID INT NOT NULL,
+  CollectionID INT NULL,
+  RewardID INT NULL,
+  TransactionType VARCHAR(20) NOT NULL,
+  PointsAmount INT NOT NULL,
+  TransactionDate DATETIME NOT NULL,
+  TransactionStatus VARCHAR(20) NOT NULL,
+  FOREIGN KEY (UserID) REFERENCES USERS(UserID),
+  FOREIGN KEY (CollectionID) REFERENCES COLLECTION_RECORDS(CollectionID),
+  FOREIGN KEY (RewardID) REFERENCES REWARDS(RewardID)
+);
+
+-- Users, rewards and sample data are added automatically when the system starts for the first time.

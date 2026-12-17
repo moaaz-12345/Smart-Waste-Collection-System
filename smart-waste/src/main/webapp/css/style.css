@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f4f4; color: #222; }
+.top { background: #1e88e5; color: #fff; padding: 18px 24px; display: flex; justify-content: space-between; font-weight: 600; font-size: 18px; }
+.top small { font-size: 14px; font-weight: 400; }
+.top a { color: #fff; margin-left: 14px; cursor: pointer; text-decoration: underline; }
+.tabs { background: #fff; border-bottom: 1px solid #ccc; padding: 10px 20px; display: flex; gap: 14px; }
+.tabs[hidden] { display: none; }
+.tabs a { padding: 6px 12px; border-radius: 6px; color: #444; font-size: 14px; cursor: pointer; }
+.tabs a.on { background: #dcebfa; color: #1e88e5; border: 1px solid #1e88e5; }
+.wrap { padding: 20px 26px; }
+h1 { font-size: 22px; margin: 0 0 16px; }
+.grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.grid.even { grid-template-columns: 1fr 1fr; }
+.card { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 20px; align-self: start; }
+label { display: block; font-size: 13px; font-weight: 600; color: #555; margin: 12px 0 4px; }
+input, select { width: 100%; padding: 10px; border: 1px solid #aaa; border-radius: 6px; font-size: 14px; }
+.btn { background: #1e88e5; color: #fff; border: 0; padding: 11px 22px; border-radius: 6px; font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 18px; }
+.btn.alt { background: #fff; color: #1e88e5; border: 1px solid #1e88e5; }
+.btn.small { margin: 0; padding: 6px 14px; }
+.btn.wide { width: 100%; }
+.btn:disabled { opacity: .5; cursor: default; }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; align-self: start; }
+th { color: #1e88e5; text-align: left; background: #e8f1fb; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e3e3e3; }
+tr.sel td { background: #fffbe0; }
+td a { color: #1e88e5; cursor: pointer; text-decoration: underline; }
+.badge { border-radius: 12px; padding: 2px 10px; font-size: 12px; font-weight: 600; border: 1px solid; }
+.badge.orange { color: #e65100; border-color: #e65100; background: #fff3e8; }
+.badge.blue { color: #1565c0; border-color: #1565c0; background: #e8f1fb; }
+.msg { padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 14px; }
+.msg.ok { background: #e3f2fd; color: #0d47a1; }
+.msg.err { background: #fdecea; color: #b71c1c; }
+.pts { font-size: 42px; font-weight: 700; color: #1e88e5; }
+.mini { font-size: 12px; color: #666; }
+.login { max-width: 380px; margin: 60px auto; }
+.stat { display: flex; gap: 16px; margin-bottom: 18px; }
+.stat .card { flex: 1; text-align: center; }
+.stat b { font-size: 30px; color: #1e88e5; display: block; }
+.recent { background: #f4f4f4; border: 1px solid #ddd; border-radius: 6px; padding: 10px; margin-top: 10px; }
+
+/* ---------- sign in / create account ---------- */
+.auth { max-width: 860px; margin: 30px auto; display: grid; grid-template-columns: 1fr 1.1fr; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(21, 101, 192, .18); }
+.auth-side { background: linear-gradient(160deg, #1e88e5, #0d47a1); color: #fff; padding: 36px 30px; }
+.auth-side .logo { width: 56px; height: 56px; border-radius: 14px; background: rgba(255, 255, 255, .18); font-size: 32px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.auth-side h2 { margin: 0 0 10px; font-size: 22px; }
+.auth-side p { margin: 0 0 18px; line-height: 1.5; opacity: .92; }
+.auth-side ul { padding-left: 18px; margin: 0; line-height: 1.9; opacity: .95; }
+.auth-main { padding: 32px 34px; }
+.auth-main h1 { margin-bottom: 4px; }
+.auth-main .sub { margin: 6px 0 4px; }
+.auth input:focus { outline: 2px solid #1e88e5; border-color: #1e88e5; }
+.auth .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.switch { margin-top: 16px; font-size: 14px; color: #555; text-align: center; }
+.switch a { color: #1e88e5; font-weight: 600; cursor: pointer; text-decoration: underline; }
+.seg { display: flex; gap: 10px; }
+.seg label { flex: 1; margin: 0; }
+.seg input { display: none; }
+.seg span { display: block; text-align: center; padding: 10px; border: 1px solid #aaa; border-radius: 6px; font-size: 14px; color: #444; cursor: pointer; }
+.seg input:checked + span { background: #dcebfa; border-color: #1e88e5; color: #1e88e5; font-weight: 600; }
+@media (max-width: 720px) { .auth { grid-template-columns: 1fr; } .auth-side { display: none; } }
